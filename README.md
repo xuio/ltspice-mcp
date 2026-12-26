@@ -4,6 +4,11 @@ Model Context Protocol (MCP) server that lets agents and MCP clients control LTs
 
 This project is designed for practical automation: reliable runs, reproducible artifacts, and outputs that match LTspice behavior closely.
 
+**Running many netlists?** [FastSpice](https://github.com/xuio/fastspice) is a high-performance,
+LTspice-compatible circuit simulator for parallel sweeps and batch runs on macOS, Linux and
+Windows. Agents can use its CLI or Python API directly. Use LTspice MCP here to control
+LTspice itself, edit schematics and render plots on macOS.
+
 Inspired by:
 - [gtnoble/ngspice-mcp](https://github.com/gtnoble/ngspice-mcp)
 - [luc-me/ltspiceMCP](https://github.com/luc-me/ltspiceMCP)
