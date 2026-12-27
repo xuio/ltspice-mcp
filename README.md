@@ -8,6 +8,7 @@ This project is designed for practical automation: reliable runs, reproducible a
 LTspice-compatible circuit simulator for parallel sweeps and batch runs on macOS, Linux and
 Windows. Agents can use its CLI or Python API directly. Use LTspice MCP here to control
 LTspice itself, edit schematics and render plots on macOS.
+[Try a complete design search and recheck the winner in LTspice](AGENT_README.md#screen-many-designs-and-verify-one-in-ltspice).
 
 Inspired by:
 - [gtnoble/ngspice-mcp](https://github.com/gtnoble/ngspice-mcp)

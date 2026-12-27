@@ -65,6 +65,30 @@ Granular permission helpers:
 7. For one-shot flows:
    - `generateVerifyAndCleanCircuit`
 
+### Screen many designs and verify one in LTspice
+
+For independent candidate netlists, the optional [FastSpice](https://github.com/xuio/fastspice)
+Python package can simulate the batch locally. Use LTspice MCP to check the selected
+design in LTspice. This workflow leaves the MCP server and its dependencies unchanged.
+
+1. In a separate environment with the FastSpice wheel, run the
+   [filter or converter search](https://github.com/xuio/fastspice/tree/a74f17aae9c8242fa3b1262e1b8ac40d1becbe08/examples/design-search).
+   Keep the output directory including `summary.json` and `best.net`.
+2. Call `simulateNetlistFile` with `netlist_path` set to the absolute path of
+   `best.net` and `show_ui=false`. Check the status, staging warnings and
+   `auto_convergence_retry` before comparing measurements.
+3. Pass the returned `run_id` to `parseMeasResults`. Report failed measurements
+   separately. Compare the same units, models, and time windows. For AC magnitudes
+   in dB, convert to linear voltage gain with `10 ** (dB / 20)`.
+4. Keep both results. Investigate discrepancies before accepting a circuit.
+
+Example agent request:
+
+> Run the FastSpice buck converter search with two workers. Verify the winning
+> netlist in LTspice. Check mean output within 5 V ±50 mV and peak-to-peak
+> ripple below 50 mV over 2.8–3.0 ms. Show both sets of measurements and
+> identify any changes made by convergence retries.
+
 ## 4) Screenshot and Window Behavior
 
 Rendering uses LTspice + ScreenCaptureKit direct-window capture.
