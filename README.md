@@ -3,14 +3,34 @@
 This Model Context Protocol server lets agents control the LTspice app on macOS to
 edit schematics, run simulations and render plots.
 
-[![FastSpice — Run LTspice netlists with AI agents](docs/assets/fastspice.svg)](https://github.com/xuio/fastspice)
+[![FastSpice — LTspice-compatible simulation for AI agents](docs/assets/fastspice.svg)](https://github.com/xuio/fastspice)
 
-**For AI-driven circuit simulation, start with [FastSpice](https://github.com/xuio/fastspice).**
-FastSpice grew out of this project. Give your agent a folder of LTspice netlists
-and it can run them in parallel and rank designs by their `.meas` results.
-The CLI and Python API work on macOS, Linux and Windows without LTspice or an MCP server.
+**[FastSpice](https://github.com/xuio/fastspice) is compatible with LTspice netlists and built for parallel simulation.**
+It delivered a [**3.18× speedup over LTspice 17.2.4**](https://github.com/xuio/fastspice#performance)
+(geometric mean across 12 long transient simulations on an Apple M4).
 
-[Try the buck converter optimizer](https://xuio.github.io/fastspice/optimize/buck-converter/) ·
+FastSpice grew out of LTspice MCP to help AI agents explore thousands of circuit designs.
+Your agent can run batches directly from Python or the CLI and rank designs by
+their `.meas` results. No LTspice installation or MCP server is required.
+
+**Copy this prompt into your coding agent** to run a parallel search across 54 buck converter designs.
+
+```text
+Create a fresh folder and a Python virtual environment. Inside it, run
+python -m pip install --only-binary=:all: fastspice
+
+Download examples/design-search/run.py from https://github.com/xuio/fastspice
+at the tag matching the installed version (v<version>). Save it as run.py,
+review it, then run
+python run.py buck results --jobs 2
+
+Read results/summary.json. Report how many designs passed and any errors.
+For the most efficient passing design, show mean output voltage, ripple
+in mV and efficiency. Keep results/best.net and tell me where to find it.
+```
+
+[Python platform support](https://github.com/xuio/fastspice/blob/main/docs/INSTALL.md#python) ·
+[Try the browser optimizer](https://xuio.github.io/fastspice/optimize/buck-converter/) ·
 [Get the agent skill](https://github.com/xuio/fastspice/tree/main/skills) ·
 [Check netlist compatibility](https://github.com/xuio/fastspice/blob/main/docs/VALIDATION.md)
 

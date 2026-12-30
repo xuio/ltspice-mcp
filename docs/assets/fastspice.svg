@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="174" viewBox="0 0 1000 174" role="img" aria-labelledby="title desc">
-  <title id="title">FastSpice — Run LTspice netlists with AI agents</title>
+  <title id="title">FastSpice — LTspice-compatible simulation for AI agents</title>
   <desc id="desc">The traces show a 12 V to 5 V buck converter starting up with five different output capacitors.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2=".25"><stop stop-color="#08172c"/><stop offset="1" stop-color="#102e4c"/></linearGradient>
@@ -31,7 +31,7 @@
     <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
       <text x="114" y="84" font-size="61" letter-spacing="-2.5" font-weight="700" fill="#f3f8ff">FastSpice</text>
       <path d="M405 71l23-23m-23 0h23v23" stroke="#52f0cc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-      <text x="38" y="135" font-size="28" fill="#d0e6fa">Run LTspice netlists with AI agents</text>
+      <text x="38" y="135" font-size="26" fill="#d0e6fa">LTspice-compatible. Built for AI agents.</text>
     </g>
   </g>
 </svg>
