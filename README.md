@@ -5,34 +5,22 @@ edit schematics, run simulations and render plots.
 
 [![FastSpice — LTspice-compatible simulation for AI agents](docs/assets/fastspice.svg)](https://github.com/xuio/fastspice)
 
-**[FastSpice](https://github.com/xuio/fastspice) is compatible with LTspice netlists and built for parallel simulation.**
-It delivered a [**3.18× speedup over LTspice 17.2.4**](https://github.com/xuio/fastspice#performance)
-(geometric mean across 12 long transient simulations on an Apple M4).
+[**FastSpice**](https://github.com/xuio/fastspice) grew out of LTspice MCP so AI agents
+could run LTspice netlists in parallel without an MCP server. On 12 long transient
+simulations, it achieved a [**3.18× speedup**](https://github.com/xuio/fastspice#performance)
+over LTspice 17.2.4 (geometric mean, Apple M4).
 
-FastSpice grew out of LTspice MCP to help AI agents explore thousands of circuit designs.
-Your agent can run batches directly from Python or the CLI and rank designs by
-their `.meas` results. No LTspice installation or MCP server is required.
-
-**Copy this prompt into your coding agent** to run a parallel search across 54 buck converter designs.
+**Give your agent a netlist and paste this prompt**
 
 ```text
-Create a fresh folder and a Python virtual environment. Inside it, run
-python -m pip install --only-binary=:all: fastspice
-
-Download examples/design-search/run.py from https://github.com/xuio/fastspice
-at the tag matching the installed version (v<version>). Save it as run.py,
-review it, then run
-python run.py buck results --jobs 2
-
-Read results/summary.json. Report how many designs passed and any errors.
-For the most efficient passing design, show mean output voltage, ripple
-in mV and efficiency. Keep results/best.net and tell me where to find it.
+Use https://github.com/xuio/fastspice to simulate this circuit.
 ```
 
-[Python platform support](https://github.com/xuio/fastspice/blob/main/docs/INSTALL.md#python) ·
-[Try the browser optimizer](https://xuio.github.io/fastspice/optimize/buck-converter/) ·
-[Get the agent skill](https://github.com/xuio/fastspice/tree/main/skills) ·
-[Check netlist compatibility](https://github.com/xuio/fastspice/blob/main/docs/VALIDATION.md)
+<p align="center">
+  <a href="https://xuio.github.io/fastspice/optimize/buck-converter/"><strong>Try it in your browser ↗</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/xuio/fastspice/tree/main/skills">Agent skill</a> &nbsp;·&nbsp;
+  <a href="https://github.com/xuio/fastspice/blob/main/docs/VALIDATION.md">Compatibility</a>
+</p>
 
 ## What You Can Do
 
