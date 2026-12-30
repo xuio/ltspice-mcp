@@ -65,29 +65,24 @@ Granular permission helpers:
 7. For one-shot flows:
    - `generateVerifyAndCleanCircuit`
 
-### Screen many designs and verify one in LTspice
+### Run LTspice netlists directly with FastSpice
 
-For independent candidate netlists, the optional [FastSpice](https://github.com/xuio/fastspice)
-Python package can simulate the batch locally. Use LTspice MCP to check the selected
-design in LTspice. This workflow leaves the MCP server and its dependencies unchanged.
+For AI-driven sweeps and batch simulation, start with
+[FastSpice](https://github.com/xuio/fastspice). Its CLI and Python API work
+independently of this server. Use LTspice MCP when the task requires the LTspice
+app itself, such as editing an `.asc` schematic or rendering a native plot.
 
-1. In a separate environment with the FastSpice wheel, run the
-   [filter or converter search](https://github.com/xuio/fastspice/tree/a74f17aae9c8242fa3b1262e1b8ac40d1becbe08/examples/design-search).
-   Keep the output directory including `summary.json` and `best.net`.
-2. Call `simulateNetlistFile` with `netlist_path` set to the absolute path of
-   `best.net` and `show_ui=false`. Check the status, staging warnings and
-   `auto_convergence_retry` before comparing measurements.
-3. Pass the returned `run_id` to `parseMeasResults`. Report failed measurements
-   separately. Compare the same units, models, and time windows. For AC magnitudes
-   in dB, convert to linear voltage gain with `10 ** (dB / 20)`.
-4. Keep both results. Investigate discrepancies before accepting a circuit.
+1. Export an `.asc` schematic to a `.net` or `.cir` netlist. Keep its model files and relative include paths intact.
+2. [Check compatibility](https://github.com/xuio/fastspice/tree/main/examples/compatibility) and run one case before launching the batch. Report unsupported features and missing measurements.
+3. Use the [FastSpice agent skill](https://github.com/xuio/fastspice/tree/main/skills) to run independent designs in parallel.
 
-Example agent request:
+From a FastSpice checkout with the Python package installed, try this task.
 
-> Run the FastSpice buck converter search with two workers. Verify the winning
-> netlist in LTspice. Check mean output within 5 V ±50 mV and peak-to-peak
-> ripple below 50 mV over 2.8–3.0 ms. Show both sets of measurements and
-> identify any changes made by convergence retries.
+> Run the [buck converter search](https://github.com/xuio/fastspice/tree/main/examples/design-search)
+> with two workers in a new output directory. How many designs meet the 5 V ±50 mV
+> target and the 50 mV ripple limit? Report the most efficient passing design,
+> its average voltage and peak-to-peak ripple over 2.8–3.0 ms. Keep `best.net`
+> and report failed simulations separately.
 
 ## 4) Screenshot and Window Behavior
 

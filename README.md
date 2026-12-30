@@ -1,18 +1,18 @@
 # LTspice MCP for macOS
 
-Model Context Protocol (MCP) server that lets agents and MCP clients control LTspice on macOS for simulation, schematic generation, data extraction, verification, and rendering.
+This Model Context Protocol server lets agents control the LTspice app on macOS to
+edit schematics, run simulations and render plots.
 
-This project is designed for practical automation: reliable runs, reproducible artifacts, and outputs that match LTspice behavior closely.
+[![FastSpice — Run LTspice netlists with AI agents](docs/assets/fastspice.svg)](https://github.com/xuio/fastspice)
 
-**Running many netlists?** [FastSpice](https://github.com/xuio/fastspice) is a high-performance,
-LTspice-compatible circuit simulator for parallel sweeps and batch runs on macOS, Linux and
-Windows. Agents can use its CLI or Python API directly. Use LTspice MCP here to control
-LTspice itself, edit schematics and render plots on macOS.
-[Try a complete design search and recheck the winner in LTspice](AGENT_README.md#screen-many-designs-and-verify-one-in-ltspice).
+**For AI-driven circuit simulation, start with [FastSpice](https://github.com/xuio/fastspice).**
+FastSpice grew out of this project. Give your agent a folder of LTspice netlists
+and it can run them in parallel and rank designs by their `.meas` results.
+The CLI and Python API work on macOS, Linux and Windows without LTspice or an MCP server.
 
-Inspired by:
-- [gtnoble/ngspice-mcp](https://github.com/gtnoble/ngspice-mcp)
-- [luc-me/ltspiceMCP](https://github.com/luc-me/ltspiceMCP)
+[Try the buck converter optimizer](https://xuio.github.io/fastspice/optimize/buck-converter/) ·
+[Get the agent skill](https://github.com/xuio/fastspice/tree/main/skills) ·
+[Check netlist compatibility](https://github.com/xuio/fastspice/blob/main/docs/VALIDATION.md)
 
 ## What You Can Do
 
@@ -237,3 +237,8 @@ Logging:
 - `LTSPICE_MCP_TOOL_LOG_MAX_CHARS`
 - `LTSPICE_MCP_DISABLE_UVICORN_NOISE_FILTERS`
 - `LTSPICE_MCP_DAEMON_LOG_DIR`
+
+## Inspiration
+
+- [gtnoble/ngspice-mcp](https://github.com/gtnoble/ngspice-mcp)
+- [luc-me/ltspiceMCP](https://github.com/luc-me/ltspiceMCP)
