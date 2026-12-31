@@ -6,11 +6,11 @@ edit schematics, run simulations and render plots.
 [![FastSpice — LTspice-compatible simulation for AI agents](docs/assets/fastspice.svg)](https://github.com/xuio/fastspice)
 
 [**FastSpice**](https://github.com/xuio/fastspice) grew out of LTspice MCP so AI agents
-could run LTspice netlists in parallel without an MCP server. On 12 long transient
+could run LTspice schematics and netlists in parallel without an MCP server. On 12 long transient
 simulations, it achieved a [**3.18× speedup**](https://github.com/xuio/fastspice#performance)
 over LTspice 17.2.4 (geometric mean, Apple M4).
 
-**Give your agent a netlist and paste this prompt**
+**Give your agent an LTspice schematic or netlist and paste this prompt**
 
 ```text
 Use https://github.com/xuio/fastspice to simulate this circuit.

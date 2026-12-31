@@ -65,14 +65,14 @@ Granular permission helpers:
 7. For one-shot flows:
    - `generateVerifyAndCleanCircuit`
 
-### Run LTspice netlists directly with FastSpice
+### Run LTspice schematics and netlists directly with FastSpice
 
 For AI-driven sweeps and batch simulation, start with
 [FastSpice](https://github.com/xuio/fastspice). Its CLI and Python API work
 independently of this server. Use LTspice MCP when the task requires the LTspice
 app itself, such as editing an `.asc` schematic or rendering a native plot.
 
-1. Export an `.asc` schematic to a `.net` or `.cir` netlist. Keep its model files and relative include paths intact.
+1. FastSpice 1.2.0 accepts `.asc`, `.net` and `.cir` directly. Keep required `.asy` symbols, models and relative paths together. Try `fastspice -b board.asc` or `fastspice.run("board.asc")`. Older versions require an exported netlist.
 2. [Check compatibility](https://github.com/xuio/fastspice/tree/main/examples/compatibility) and run one case before launching the batch. Report unsupported features and missing measurements.
 3. Use the [FastSpice agent skill](https://github.com/xuio/fastspice/tree/main/skills) to run independent designs in parallel.
 
